@@ -1,0 +1,40 @@
+name: profile version
+
+# The org profile names Parsec's latest release. Every day, and on demand,
+# this checks it still does, and opens an issue when a release has left it
+# behind (with the one command that fixes it). It can't open the pull
+# request itself: Actions in this organisation aren't allowed to.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test scripts/*.test.mjs
+      - name: the profile names the latest release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api repos/parsec-html/parsec/releases/latest -q .tag_name)
+          if ! node scripts/profile-version.mjs --check "$latest"; then
+            title="The org profile doesn't name ${latest}"
+            if [ -z "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number -q '.[].number')" ]; then
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "profile/README.md's Install line names an older release than ${latest}. To fix it: \`node scripts/profile-version.mjs ${latest}\`, then open a pull request."
+            fi
+            exit 1
+          fi
