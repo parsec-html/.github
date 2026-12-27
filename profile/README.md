@@ -34,7 +34,7 @@ And it's quicker at the job. On 13 real pages, 24 MB of Wikipedia, MDN, GitHub, 
 
 - **[parsec](https://github.com/parsec-html/parsec)**: the parser, CSS selectors Level 4, XPath 1.0, declarative shadow DOM, the WHATWG Encoding and URL standards, and CSS stylesheets with the cascade. It passes all 7,042 html5lib tokenizer tests it runs and all 3,898 tree-construction tests, and the [standards page](https://parsec.tools/standards/) has the rest.
 - **From Python, JavaScript or C**: bindings for each live in the same repository, free-threaded Python and WebAssembly included.
-- **Install it**: 0.3.1 is out. `cargo add parsec-web`, `pip install parsec-web` or `npm install parsec-web`, and the C library is on the [release](https://github.com/parsec-html/parsec/releases/latest). [Getting started](https://docs.parsec.tools/getting-started/) takes it from there. Up to 0.2 the packages were `parsec-html`.
+- **Install it**: 0.4.0 is out. `cargo add parsec-web`, `pip install parsec-web` or `npm install parsec-web`, and the C library is on the [release](https://github.com/parsec-html/parsec/releases/latest). [Getting started](https://docs.parsec.tools/getting-started/) takes it from there. Up to 0.2 the packages were `parsec-html`.
 - **[Road to the parsing platform](https://github.com/orgs/parsec-html/projects/2)**: JavaScript, XML and the rest, milestone by milestone. Pick any open item.
 - **[What's done and what's next](https://parsec.tools/roadmap/)**: the line between the two is kept sharp.
 
